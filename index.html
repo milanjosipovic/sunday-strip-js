@@ -38,14 +38,14 @@ header div{padding:8px 14px;border-top:3px solid var(--ink)}h1{font-size:clamp(3
 <path d="M95 40l75-18-48 42-6-16z M116 48l54-26" fill="#fffdf4" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round"/>
 <path d="M20 62Q55 70 92 45" fill="none" stroke="#1d1a17" stroke-width="2.5" stroke-dasharray="6 7"/>
 </svg>
-<div><h1>The Sunday Strip JS Notebook</h1><span id="score">Your data, your code. Predict it, then run it.</span></div>
+<div><h1>The Sunday Strip JS Notebook</h1><span id="score">Your code, your names. Run it and see.</span></div>
 </header>
 <style>
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}nav button{font-family:'JetBrains Mono',monospace;font-size:14px}
 nav button[aria-current=true]{background:var(--sun);color:#1d1a17;box-shadow:3px 3px 0 var(--ink)}
 .tabs{display:flex;gap:8px;margin:10px 0}.tabs button[aria-pressed=true]{background:var(--red);color:var(--panel)}
 h2{font-size:30px}[hidden]{display:none!important}
-#notes{min-height:270px;resize:vertical}.code{min-height:90px;resize:vertical;margin-bottom:10px}#expect{min-height:56px}label{display:block}
+#notes{min-height:270px;resize:vertical}.code{min-height:90px;resize:vertical;margin-bottom:10px}#expect{min-height:56px}#practice #code{min-height:260px}label{display:block}
 #practice .code{font:16px/1.5 'JetBrains Mono',monospace;white-space:pre;tab-size:2}#notes{font:19px/1.5 'Patrick Hand',cursive}
 .keys{display:flex;gap:5px;overflow-x:auto;padding:6px 0}.keys button{font:15px 'JetBrains Mono',monospace;flex:none;min-width:40px}
 #run{font:24px Bangers,cursive;letter-spacing:2px;background:var(--sun);color:#1d1a17;box-shadow:3px 3px 0 var(--ink)}
@@ -57,12 +57,10 @@ h2{font-size:30px}[hidden]{display:none!important}
 <div id="task"></div>
 <div class="tabs"><button id="tabP" aria-pressed="true">Practice</button><button id="tabN" aria-pressed="false">My notes</button></div>
 <div id="practice">
-<label for="input">1. Your array or object</label>
-<textarea id="input" class="code" placeholder="[1, 2, 3]"></textarea>
-<label for="code">2. Apply a function to it (call it data)</label>
+<label for="code">Your code. Name things however you like.</label>
 <textarea id="code" class="code"></textarea>
-<label for="expect">3. What do you think comes out? (optional)</label>
-<textarea id="expect" class="code" placeholder="Leave empty to just see the result"></textarea>
+<label for="expect">Your guess (optional)</label>
+<textarea id="expect" class="code" placeholder="What should it print or end with?"></textarea>
 <div class="keys" id="keys"></div>
 <div class="row"><button id="run">Run it!</button><button id="clear">Fresh page</button><span id="stats"></span></div>
 </div>
