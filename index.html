@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunday Strip JS Notebook</title>
+<meta name="claude:search" content="A JavaScript notebook and practice pad styled like a Sunday newspaper comic. Keep notes on array methods such as map, filter and reduce, try them on your own arrays and objects, and check a predicted result against the real one.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8ec5dd">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6efd9;--panel:#fffdf4;--ink:#1d1a17;--red:#c9382c;--sun:#f3b83b;--sky:#8ec5dd;--green:#3f7d45;--dot:#0000000f}
+@media(prefers-color-scheme:dark){:root{--paper:#161c2e;--panel:#222b45;--ink:#f3ead2;--red:#ff7a66;--sun:#f3b83b;--sky:#34487a;--green:#83cf87;--dot:#ffffff0d}}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--paper) radial-gradient(var(--dot) 1.5px,transparent 1.6px) 0 0/9px 9px;color:var(--ink);font:18px/1.45 'Patrick Hand',cursive}
+main{max-width:760px;margin:auto}
+.panel{background:var(--panel);border:3px solid var(--ink);border-radius:6px 10px 5px 12px;box-shadow:5px 5px 0 var(--ink);padding:14px;margin:0 0 18px}
+h1,h2{font-family:Bangers,cursive;font-weight:400;letter-spacing:1.5px;margin:0}
+button{font:inherit;color:var(--ink);background:var(--panel);border:2.5px solid var(--ink);border-radius:9px 12px 8px 11px;padding:5px 12px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+textarea{width:100%;background:var(--panel);color:var(--ink);border:2.5px solid var(--ink);border-radius:6px;padding:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header.panel{padding:0;overflow:hidden}header svg{display:block;width:100%;height:auto}
+header div{padding:8px 14px;border-top:3px solid var(--ink)}h1{font-size:clamp(30px,8vw,52px);line-height:1;color:var(--red)}
+</style>
+<header class="panel">
+<svg viewBox="0 0 600 130" aria-hidden="true">
+<rect width="600" height="130" fill="var(--sky)"/><circle cx="500" cy="48" r="27" fill="var(--sun)" stroke="var(--ink)" stroke-width="3"/>
+<path d="M0 100Q120 45 270 95T600 80V130H0Z" fill="#7fae62" stroke="var(--ink)" stroke-width="3"/>
+<path d="M0 118Q200 80 370 112T600 108V130H0Z" fill="#4f8550" stroke="var(--ink)" stroke-width="3"/>
+<path d="M95 40l75-18-48 42-6-16z M116 48l54-26" fill="#fffdf4" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round"/>
+<path d="M20 62Q55 70 92 45" fill="none" stroke="#1d1a17" stroke-width="2.5" stroke-dasharray="6 7"/>
+</svg>
+<div><h1>The Sunday Strip JS Notebook</h1><span id="score">Your data, your code. Predict it, then run it.</span></div>
+</header>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}nav button{font-family:'JetBrains Mono',monospace;font-size:14px}
+nav button[aria-current=true]{background:var(--sun);color:#1d1a17;box-shadow:3px 3px 0 var(--ink)}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button[aria-pressed=true]{background:var(--red);color:var(--panel)}
+h2{font-size:30px}[hidden]{display:none!important}
+#notes{min-height:270px;resize:vertical}.code{min-height:90px;resize:vertical;margin-bottom:10px}#expect{min-height:56px}label{display:block}
+#practice .code{font:16px/1.5 'JetBrains Mono',monospace;white-space:pre;tab-size:2}#notes{font:19px/1.5 'Patrick Hand',cursive}
+.keys{display:flex;gap:5px;overflow-x:auto;padding:6px 0}.keys button{font:15px 'JetBrains Mono',monospace;flex:none;min-width:40px}
+#run{font:24px Bangers,cursive;letter-spacing:2px;background:var(--sun);color:#1d1a17;box-shadow:3px 3px 0 var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<nav id="nav" aria-label="Methods"></nav>
+<section class="panel">
+<h2 id="title"></h2>
+<div id="task"></div>
+<div class="tabs"><button id="tabP" aria-pressed="true">Practice</button><button id="tabN" aria-pressed="false">My notes</button></div>
+<div id="practice">
+<label for="input">1. Your array or object</label>
+<textarea id="input" class="code" placeholder="[1, 2, 3]"></textarea>
+<label for="code">2. Apply a function to it (call it data)</label>
+<textarea id="code" class="code"></textarea>
+<label for="expect">3. What do you think comes out? (optional)</label>
+<textarea id="expect" class="code" placeholder="Leave empty to just see the result"></textarea>
+<div class="keys" id="keys"></div>
+<div class="row"><button id="run">Run it!</button><button id="clear">Fresh page</button><span id="stats"></span></div>
+</div>
+<div id="notesBox" hidden><textarea id="notes" aria-label="Your notes" placeholder="What does it take? What does it return? Where did you trip?"></textarea></div>
+<div id="saved" role="status"></div>
+</section>
+<style>
+#out{position:relative;margin-top:26px}#out::before{content:'';position:absolute;top:-17px;left:34px;width:26px;height:26px;background:var(--panel);border-left:3px solid var(--ink);border-top:3px solid var(--ink);transform:rotate(45deg)}
+#out h2.ok{color:var(--green)}#out h2.no{color:var(--red)}#out ul{list-style:none;padding:0;margin:8px 0}
+#out li{padding:6px 0;border-top:2px dashed var(--ink)}#out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px 'JetBrains Mono',monospace;margin:4px 0}
+</style>
+<section class="panel" id="out" aria-live="polite" hidden></section>
+</main>
+<script src="checker.js"></script>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+navigator.storage?.persist?.();
+</script>
+</body>
+</html>
