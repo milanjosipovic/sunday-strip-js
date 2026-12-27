@@ -1,4 +1,5 @@
 const METHODS=[
+['functions','Warm up with plain functions.','Functions'],
 ['map','Build a new array from what the callback returns for each item.'],
 ['filter','Keep only the items where the callback is truthy.'],
 ['reduce','Boil an array down to one value.'],
@@ -42,8 +43,25 @@ function workerMain(){
   };
   const fail=e=>send({error:String(e),syntax:e instanceof SyntaxError,line:(/panel\.js:(\d+)/.exec(e&&e.stack)||[])[1]});
   self.onunhandledrejection=e=>fail(e.reason);
-  self.onmessage=async({data:{code,expect}})=>{
+  self.onmessage=async({data:{code,expect,tests,names}})=>{
     try{
+      if(tests){
+        // try every function you declared, whatever it is called
+        const list=names.map(n=>`typeof ${n}==='function'?${n}:null`).join(',');
+        const found=(0,eval)(code+'\n;['+list+']\n//# sourceURL=panel.js').filter(Boolean);
+        if(!found.length)return send({done:true,none:true});
+        let best=null;
+        for(const f of found.reverse()){
+          const results=tests.map(([args,want])=>{
+            const input=structuredClone(args),before=show(input);
+            try{const got=f(...input);return {pass:same(got,want),changed:show(input)!==before,args:args.map(a=>show(a)).join(', '),got:show(got),want:show(want),undef:got===undefined,kind:Array.isArray(got)?'list':typeof got,wantKind:Array.isArray(want)?'list':typeof want,len:got&&got.length,wantLen:want&&want.length}}
+            catch(e){return {pass:false,args:args.map(a=>show(a)).join(', '),error:String(e)}}
+          });
+          const score=results.filter(r=>r.pass&&!r.changed).length;
+          if(!best||score>best.score)best={score,results};
+        }
+        return send({done:true,results:best.results});
+      }
       const run=src=>(0,eval)(src+'\n//# sourceURL=panel.js');
       let value;
       try{value=run(code)}catch(e){
